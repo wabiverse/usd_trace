@@ -111,6 +111,9 @@ public:
         using pointer = const TraceEvent*;
         using reference = const TraceEvent&;
 
+        // microsoft's reverse_iterator needs this, and swift makes one when it imports the type
+        const_iterator() = default;
+
         reference operator*() {
             return *_event;
         }
